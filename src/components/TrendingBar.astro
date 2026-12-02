@@ -1,0 +1,23 @@
+---
+import { getCollection } from "astro:content";
+
+const articles = await getCollection("articles");
+articles.sort((a, b) => b.data.date.localeCompare(a.data.date));
+const trending = articles.slice(0, 5);
+---
+
+<section class="trending-bar" aria-label="À la une">
+  <span class="trending-label">Tendances</span>
+  <div class="trending-list">
+    {trending.map((article, index) => (
+      <a
+        class="trending-item"
+        href={`/${article.data.category}/${article.slug}/`}
+        title={article.data.title}
+      >
+        <span class="num">{String(index + 1).padStart(2, "0")}</span>
+        <span>{article.data.title}</span>
+      </a>
+    ))}
+  </div>
+</section>

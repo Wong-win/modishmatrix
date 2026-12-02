@@ -1,0 +1,44 @@
+---
+import { categories } from "../data/categories";
+---
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Modish<span class="slash">/</span>Matrix</div>
+      <p class="footer-brand-desc">
+        Le magazine français du quotidien contemporain. Mode, maison & déco,
+        technologie, voyage et art de vivre — des choix éditoriaux assumés,
+        loin du flux.
+      </p>
+    </div>
+    <div>
+      <div class="footer-col-title">Sommaire</div>
+      <nav class="footer-links">
+        {categories.map((category) => (
+          <a href={`/${category.slug}/`}>{category.name}</a>
+        ))}
+      </nav>
+    </div>
+    <div>
+      <div class="footer-col-title">Le magazine</div>
+      <nav class="footer-links">
+        <a href="/about/">À propos</a>
+        <a href="/contact/">Contact</a>
+        <a href="/contact/">Presse</a>
+      </nav>
+    </div>
+    <div>
+      <div class="footer-col-title">Légal</div>
+      <nav class="footer-links">
+        <a href="/privacy-policy/">Confidentialité</a>
+        <a href="/terms-of-service/">Conditions</a>
+        <a href="/contact/">Mentions légales</a>
+      </nav>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; {new Date().getFullYear()} Modish Matrix — Tous droits réservés</span>
+    <span>Édité en France · Fabriqué à Paris</span>
+  </div>
+</footer>

@@ -1,0 +1,61 @@
+---
+import { getCollection } from "astro:content";
+import { categories } from "../data/categories";
+import { imageFor } from "../lib/images";
+
+const allArticles = await getCollection("articles");
+allArticles.sort((a, b) => b.data.date.localeCompare(a.data.date));
+
+const heroSlugs = new Set(allArticles.slice(0, 3).map((article) => article.slug));
+
+const sommaireSlugs = new Set(
+  categories
+    .map((category) => {
+      const article = allArticles.find(
+        (item) => item.data.category === category.slug && !heroSlugs.has(item.slug)
+      );
+      return article?.slug;
+    })
+    .filter(Boolean)
+);
+
+const usedSlugs = new Set([...heroSlugs, ...sommaireSlugs]);
+---
+
+{categories.map((category) => {
+  const catArticles = allArticles
+    .filter((article) => article.data.category === category.slug && !usedSlugs.has(article.slug))
+    .slice(0, 4);
+
+  if (catArticles.length === 0) return null;
+
+  return (
+    <section>
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="num">{category.number}</span> {category.name}
+        </h2>
+        <a href={`/${category.slug}/`} class="section-more">Tout voir →</a>
+      </div>
+      <div class="scroll-row">
+        <div class="scroll-track">
+          {catArticles.map((article) => (
+            <a href={`/${category.slug}/${article.slug}/`} class="scroll-card">
+              <div class="scroll-card-image">
+                <img
+                  src={imageFor(article.slug, 1)}
+                  alt={article.data.title}
+                  width="480"
+                  height="600"
+                  loading="lazy"
+                />
+              </div>
+              <span class="scroll-card-meta">{article.data.kicker}</span>
+              <h3 class="scroll-card-title">{article.data.title}</h3>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+})}

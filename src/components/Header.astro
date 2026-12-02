@@ -1,0 +1,49 @@
+---
+import { categories } from "../data/categories";
+
+const currentPath = Astro.url.pathname;
+const today = new Date().toLocaleDateString("fr-FR", {
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+const issueMonth = new Date().toLocaleDateString("fr-FR", {
+  month: "long",
+  year: "numeric",
+});
+---
+
+<div class="top-bar">
+  <div class="top-bar-inner">
+    <span class="top-date">{today}</span>
+    <span>Le magazine du quotidien contemporain</span>
+    <span class="top-links"><span class="accent">N° 01</span> — {issueMonth}</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="masthead">
+      <a href="/" class="wordmark" aria-label="Modish Matrix, accueil">
+        Modish<span class="slash">/</span>Matrix
+      </a>
+      <div class="masthead-meta">
+        <strong>Mode · Maison · Tech · Voyage · Art de vivre</strong><br />
+        Édition française
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Navigation principale">
+      {categories.map((category) => (
+        <a
+          href={`/${category.slug}/`}
+          class={currentPath.startsWith(`/${category.slug}/`) ? "active" : ""}
+        >
+          <span class="num">{category.number}</span>
+          <span>{category.short}</span>
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>

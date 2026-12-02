@@ -1,0 +1,59 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { categories } from "../data/categories";
+---
+
+<Layout title="À propos" description="Modish Matrix — la ligne éditoriale du magazine : mode, maison & déco, technologie, voyage et art de vivre.">
+  <div class="simple-page">
+    <h1>À propos</h1>
+
+    <p>
+      <strong>Modish Matrix</strong> est un magazine français du quotidien
+      contemporain. Nous parlons de ce que l'on porte, de ce que l'on habite, de
+      ce que l'on utilise, de ce que l'on traverse et de la manière dont tout cela
+      compose une vie.
+    </p>
+
+    <p>
+      Le site est organisé en cinq rubriques, pensées comme les colonnes d'une
+      même page plutôt que comme cinq médias séparés :
+    </p>
+
+    <ul>
+      {categories.map((category) => (
+        <li>
+          <strong>{category.name}</strong> — {category.description}
+        </li>
+      ))}
+    </ul>
+
+    <h2>La ligne éditoriale</h2>
+
+    <p>
+      Nous privilégions les sujets qui répondent à une question réelle : comment
+      choisir, comment comparer, comment faire durer. Chaque article part d'un
+      usage concret et remonte vers le contexte — histoire, matière, fabrication,
+      coût réel — plutôt que de commenter une tendance pour elle-même.
+    </p>
+
+    <p>
+      Nous ne publions pas de classements payants. Les contenus sponsorisés ou
+      affiliés, lorsqu'ils existent, sont signalés comme tels dans l'article.
+    </p>
+
+    <h2>L'équipe</h2>
+
+    <p>
+      Modish Matrix est édité par une rédaction indépendante basée à Paris. Les
+      articles sont signés collectivement « La rédaction » lorsqu'ils engagent le
+      magazine, et nominativement lorsqu'ils relèvent d'une expertise particulière.
+    </p>
+
+    <h2>Nous écrire</h2>
+
+    <p>
+      Une remarque, une correction, une proposition de sujet :
+      <a href="mailto:contact@modishmatrix.com">contact@modishmatrix.com</a>.
+    </p>
+  </div>
+</Layout>

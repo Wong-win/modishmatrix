@@ -1,0 +1,78 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+import { categories, categoryBySlug } from "../../data/categories";
+import { imageFor } from "../../lib/images";
+
+export async function getStaticPaths() {
+  return categories.map((category) => ({ params: { category: category.slug } }));
+}
+
+const { category: categorySlug } = Astro.params;
+const category = categoryBySlug[categorySlug!];
+
+const articles = await getCollection(
+  "articles",
+  ({ data }) => data.category === categorySlug
+);
+articles.sort((a, b) => b.data.date.localeCompare(a.data.date));
+---
+
+<Layout title={category.name} description={category.description}>
+  <div class="category-page">
+    <header class="category-header">
+      <div class="category-number" aria-hidden="true">{category.number}</div>
+      <div>
+        <h1>{category.name}</h1>
+        <p>{category.description}</p>
+      </div>
+    </header>
+
+    <nav class="cat-pills" aria-label="Toutes les rubriques">
+      {categories.map((item) => (
+        <a
+          href={`/${item.slug}/`}
+          class={item.slug === category.slug ? "cat-pill active" : "cat-pill"}
+        >
+          {item.number} — {item.name}
+        </a>
+      ))}
+    </nav>
+
+    {articles.length === 0 ? (
+      <p class="category-empty">Articles à venir — cette rubrique est en préparation.</p>
+    ) : (
+      <div class="cat-article-grid">
+        {articles.map((article) => (
+          <article class="story-card">
+            <a
+              href={`/${category.slug}/${article.slug}/`}
+              class="story-image-link"
+              tabindex="-1"
+              aria-hidden="true"
+            >
+              <div class="story-image">
+                <img
+                  src={imageFor(article.slug, 1)}
+                  alt=""
+                  loading="lazy"
+                  width="640"
+                  height="480"
+                />
+              </div>
+            </a>
+            <div class="story-body">
+              <span class="story-category">{article.data.kicker}</span>
+              <h3 class="story-title">
+                <a href={`/${category.slug}/${article.slug}/`}>{article.data.title}</a>
+              </h3>
+              {article.data.excerpt && (
+                <p class="story-excerpt">{article.data.excerpt}</p>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    )}
+  </div>
+</Layout>

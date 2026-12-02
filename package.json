@@ -1,0 +1,16 @@
+{
+  "name": "modishmatrix",
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "prebuild": "SITE_LANG=fr node scripts/check-slug-lang.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.4",
+    "astro": "^5.0.0"
+  }
+}

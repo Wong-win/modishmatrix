@@ -1,0 +1,61 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+import { categoryBySlug } from "../../data/categories";
+import { imageFor } from "../../lib/images";
+
+export async function getStaticPaths() {
+  const articles = await getCollection("articles");
+  return articles.map((article) => ({
+    params: { category: article.data.category, slug: article.slug },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const { data } = article;
+const { Content } = await article.render();
+const category = categoryBySlug[data.category];
+
+const published = new Date(data.date).toLocaleDateString("fr-FR", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+});
+---
+
+<Layout
+  title={data.title}
+  description={data.excerpt || `${data.title} — ${category?.name || data.category} sur Modish Matrix.`}
+  image={imageFor(article.slug)}
+  type="article"
+>
+  <article class="article-page">
+    <header class="article-head">
+      <div>
+        <div class="article-kicker">
+          <span>{data.kicker}</span>
+          <span class="cat">
+            {category?.number} — {category?.name || data.category}
+          </span>
+        </div>
+        <h1>{data.title}</h1>
+        {data.excerpt && <p class="article-deck">{data.excerpt}</p>}
+      </div>
+      <aside class="article-meta">
+        <strong>Publié le {published}</strong>
+        Par la rédaction<br />
+        Modish Matrix
+      </aside>
+    </header>
+
+    <div class="article-body">
+      <Content />
+    </div>
+
+    <div class="article-end">
+      <span class="mark" aria-hidden="true">■</span>
+      <span>{category?.name || data.category} — fin de l'article</span>
+    </div>
+  </article>
+</Layout>

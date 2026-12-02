@@ -1,0 +1,48 @@
+---
+import { getCollection } from "astro:content";
+import { categories } from "../data/categories";
+import { imageFor } from "../lib/images";
+
+const allArticles = await getCollection("articles");
+allArticles.sort((a, b) => b.data.date.localeCompare(a.data.date));
+
+const heroSlugs = new Set(allArticles.slice(0, 3).map((article) => article.slug));
+
+const picks = categories
+  .map((category) => {
+    const article = allArticles.find(
+      (item) => item.data.category === category.slug && !heroSlugs.has(item.slug)
+    );
+    return article ? { category, article } : null;
+  })
+  .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
+---
+
+<div class="section-header">
+  <h2 class="section-title"><span class="num">00</span> Le sommaire</h2>
+  <a href="/about/" class="section-more">La ligne éditoriale →</a>
+</div>
+
+<div class="mixed-grid">
+  {picks.map(({ category, article }) => (
+    <article class="grid-card">
+      <div class="grid-card-head">
+        <span class="cat">{category.number} — {category.name}</span>
+        <span>{article.data.kicker}</span>
+      </div>
+      <a href={`/${category.slug}/${article.slug}/`} class="grid-card-image" tabindex="-1" aria-hidden="true">
+        <img src={imageFor(article.slug, 2)} alt="" width="640" height="480" loading="lazy" />
+      </a>
+      <h3 class="grid-card-title">
+        <a href={`/${category.slug}/${article.slug}/`}>{article.data.title}</a>
+      </h3>
+      {article.data.excerpt && (
+        <p class="grid-card-excerpt">
+          {article.data.excerpt.length > 110
+            ? `${article.data.excerpt.slice(0, 110)}…`
+            : article.data.excerpt}
+        </p>
+      )}
+    </article>
+  ))}
+</div>
