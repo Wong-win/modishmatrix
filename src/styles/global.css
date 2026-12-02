@@ -45,6 +45,7 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: hidden;
 }
 
 img {
@@ -363,7 +364,7 @@ h4 {
   margin: 0 auto;
   padding: 0 var(--gap);
   display: grid;
-  grid-template-columns: 150px 1fr;
+  grid-template-columns: 150px minmax(0, 1fr);
   border-bottom: 1px solid var(--ink);
 }
 
@@ -382,6 +383,7 @@ h4 {
 .trending-list {
   display: flex;
   overflow-x: auto;
+  min-width: 0;
   scrollbar-width: none;
 }
 
@@ -423,6 +425,7 @@ h4 {
   align-items: flex-end;
   justify-content: space-between;
   gap: 1rem;
+  flex-wrap: wrap;
   border-bottom: 1px solid var(--ink);
 }
 
@@ -1275,9 +1278,13 @@ h4 {
 
   .main-nav a {
     justify-content: center;
-    padding: 0.62rem 0.3rem;
-    font-size: 0.54rem;
-    letter-spacing: 0.04em;
+    min-width: 0;
+    padding: 0.62rem 0.2rem;
+    font-size: 0.52rem;
+    letter-spacing: 0.02em;
+    text-align: center;
+    white-space: normal;
+    line-height: 1.35;
   }
 
   .main-nav a .num {
@@ -1298,7 +1305,7 @@ h4 {
   }
 
   .trending-bar {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .trending-label {
