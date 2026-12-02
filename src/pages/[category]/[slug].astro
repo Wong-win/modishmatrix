@@ -16,12 +16,6 @@ const { article } = Astro.props;
 const { data } = article;
 const { Content } = await article.render();
 const category = categoryBySlug[data.category];
-
-const published = new Date(data.date).toLocaleDateString("fr-FR", {
-  year: "numeric",
-  month: "long",
-  day: "numeric",
-});
 ---
 
 <Layout
@@ -43,7 +37,6 @@ const published = new Date(data.date).toLocaleDateString("fr-FR", {
         {data.excerpt && <p class="article-deck">{data.excerpt}</p>}
       </div>
       <aside class="article-meta">
-        <strong>Publié le {published}</strong>
         Par la rédaction<br />
         Modish Matrix
       </aside>
