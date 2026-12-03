@@ -1,6 +1,6 @@
 ---
 import { getCollection } from "astro:content";
-import { categories } from "../data/categories";
+import { categories, categoryBySlug } from "../data/categories";
 import { imageFor } from "../lib/images";
 
 const allArticles = await getCollection("articles");
@@ -16,6 +16,15 @@ const picks = categories
     return article ? { category, article } : null;
   })
   .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
+
+const pickedSlugs = new Set(picks.map(({ article }) => article.slug));
+const extra = allArticles.find(
+  (article) => !heroSlugs.has(article.slug) && !pickedSlugs.has(article.slug)
+);
+
+if (extra) {
+  picks.push({ category: categoryBySlug[extra.data.category], article: extra });
+}
 ---
 
 <div class="section-header">
