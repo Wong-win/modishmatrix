@@ -3,6 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import { getCollection } from "astro:content";
 import { categoryBySlug } from "../../data/categories";
 import { imageFor } from "../../lib/images";
+import ProductList from "../../components/ProductList.astro";
 
 export async function getStaticPaths() {
   const articles = await getCollection("articles");
@@ -45,6 +46,8 @@ const category = categoryBySlug[data.category];
     <div class="article-body">
       <Content />
     </div>
+
+    <ProductList products={data.products} />
 
     <div class="article-end">
       <span class="mark" aria-hidden="true">■</span>

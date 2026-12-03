@@ -1,0 +1,53 @@
+---
+interface Product {
+  name: string;
+  brand?: string;
+  price?: string;
+  note?: string;
+  url?: string;
+}
+
+interface Props {
+  products: Product[];
+}
+
+const { products } = Astro.props;
+---
+
+{products.length > 0 && (
+  <section class="product-list" aria-label="Sélection de produits">
+    <div class="product-list-head">
+      <span class="product-list-kicker">Sélection</span>
+      <h2>Où les trouver</h2>
+    </div>
+    <ol class="product-rows">
+      {products.map((product, index) => (
+        <li class="product-row">
+          <span class="product-rank">{String(index + 1).padStart(2, "0")}</span>
+          <div class="product-main">
+            {product.brand && <span class="product-brand">{product.brand}</span>}
+            <h3 class="product-name">{product.name}</h3>
+            {product.note && <p class="product-note">{product.note}</p>}
+          </div>
+          <div class="product-side">
+            {product.price && <span class="product-price">{product.price}</span>}
+            {product.url && (
+              <a
+                class="product-cta"
+                href={product.url}
+                target="_blank"
+                rel="nofollow noopener"
+              >
+                Voir ↗
+              </a>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+    <p class="product-disclaimer">
+      Prix indicatifs, susceptibles de varier selon les points de vente. Certains
+      liens peuvent être affiliés ; cela ne change pas le prix payé.
+    </p>
+  </section>
+)}

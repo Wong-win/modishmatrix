@@ -1,0 +1,70 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+import { categoryBySlug } from "../data/categories";
+import { imageFor } from "../lib/images";
+
+const articles = await getCollection("articles", ({ data }) => data.kicker === "ACHAT");
+articles.sort((a, b) => b.data.date.localeCompare(a.data.date));
+---
+
+<Layout
+  title="Sélections"
+  description="Les guides d'achat de Modish Matrix : objets, vêtements et équipements choisis pour durer, avec des prix indicatifs."
+>
+  <div class="category-page">
+    <header class="category-header">
+      <div class="category-number" aria-hidden="true">S</div>
+      <div>
+        <h1>Sélections</h1>
+        <p>
+          Nos guides d'achat : peu de références, choisies pour la matière, la
+          réparabilité et l'usage réel. Prix indicatifs, sans classement payant.
+        </p>
+      </div>
+    </header>
+
+    {articles.length === 0 ? (
+      <p class="category-empty">Les premiers guides arrivent.</p>
+    ) : (
+      <div class="cat-article-grid">
+        {articles.map((article) => {
+          const category = categoryBySlug[article.data.category];
+          return (
+            <article class="story-card">
+              <a
+                href={`/${article.data.category}/${article.slug}/`}
+                class="story-image-link"
+                tabindex="-1"
+                aria-hidden="true"
+              >
+                <div class="story-image">
+                  <img
+                    src={imageFor(article.slug, 1)}
+                    alt=""
+                    loading="lazy"
+                    width="640"
+                    height="480"
+                  />
+                </div>
+              </a>
+              <div class="story-body">
+                <span class="story-category">
+                  {category?.name || article.data.category} — Achat
+                </span>
+                <h3 class="story-title">
+                  <a href={`/${article.data.category}/${article.slug}/`}>
+                    {article.data.title}
+                  </a>
+                </h3>
+                {article.data.excerpt && (
+                  <p class="story-excerpt">{article.data.excerpt}</p>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    )}
+  </div>
+</Layout>
